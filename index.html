@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fantasy Forest Adventure</title>
+  <style>
+    :root {
+      --forest-dark: #1b3a2f;
+      --forest-mid: #2e8b57;
+      --forest-light: #a7f3d0;
+      --mushroom-glow: #ff9ff3;
+      --firefly: #fce38a;
+      font-family: 'Poppins', sans-serif;
+    }
+    html,body {height:100%;margin:0;overflow:hidden;}
+    body {
+      background:radial-gradient(circle at top, #243b55, #141e30);
+      display:flex;align-items:center;justify-content:center;padding:2rem;
+      color:#fff;
+    }
+
+    .forest {
+      position:relative;
+      background:rgba(255,255,255,0.05);
+      border-radius:24px;
+      backdrop-filter:blur(6px);
+      box-shadow:0 8px 30px rgba(0,0,0,0.4);
+      width:90%;max-width:900px;text-align:center;padding:2.5rem;
+    }
+
+    h1 {font-size:2rem;color:#a7f3d0;margin-bottom:.5rem;}
+    p.lead {color:#e0ffe0;margin-bottom:1.5rem;}
+    a.btn {
+      display:inline-block;
+      background:linear-gradient(90deg,#6ee7b7,#a7f3d0);
+      color:#043927;padding:.7rem 1.2rem;border-radius:12px;
+      font-weight:600;text-decoration:none;transition:transform .3s;
+    }
+    a.btn:hover {transform:scale(1.05);}
+
+    /* Mushrooms */
+    .mushroom {
+      position:absolute;bottom:0;width:80px;height:80px;
+      animation:glow 4s ease-in-out infinite alternate;
+    }
+    .mushroom.left {left:10%;animation-delay:1s;}
+    .mushroom.right {right:10%;animation-delay:2s;}
+
+    @keyframes glow {0%{filter:drop-shadow(0 0 4px var(--mushroom-glow));}100%{filter:drop-shadow(0 0 15px var(--mushroom-glow));}}
+
+    /* Fireflies */
+    .firefly {
+      position:absolute;width:10px;height:10px;border-radius:50%;background:var(--firefly);
+      box-shadow:0 0 12px 4px var(--firefly);
+      animation:floaty 3s ease-in-out infinite alternate;
+    }
+    .firefly:nth-child(1){top:15%;left:25%;animation-delay:0s;}
+    .firefly:nth-child(2){top:30%;left:60%;animation-delay:1s;}
+    .firefly:nth-child(3){top:50%;left:40%;animation-delay:2s;}
+    .firefly:nth-child(4){top:70%;left:70%;animation-delay:1.5s;}
+
+    @keyframes floaty {0%{transform:translateY(0);}100%{transform:translateY(-20px);opacity:.7;}}
+
+    /* Butterflies */
+    .butterfly {
+      position:absolute;width:40px;animation:fly 6s linear infinite;
+    }
+    .butterfly.one {top:40%;left:-10%;animation-delay:0s;}
+    .butterfly.two {top:60%;left:-10%;animation-delay:3s;}
+
+    @keyframes fly {
+      0% {transform:translateX(0) rotate(0deg);}
+      50% {transform:translateX(110vw) translateY(-50px) rotate(10deg);}
+      100% {transform:translateX(220vw) translateY(0) rotate(0deg);}
+    }
+
+    footer{margin-top:1.5rem;color:#a7f3d0;font-size:.9rem;}
+  </style>
+</head>
+<body>
+  <div class="forest">
+
+    <svg class="mushroom left" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <ellipse cx="50" cy="80" rx="20" ry="10" fill="#4b6043"/>
+      <path d="M30 60 Q50 20,70 60 Z" fill="#ff9ff3"/>
+    </svg>
+
+    <svg class="mushroom right" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <ellipse cx="50" cy="80" rx="20" ry="10" fill="#4b6043"/>
+      <path d="M30 60 Q50 20,70 60 Z" fill="#c084fc"/>
+    </svg>
+
+    <div class="firefly"></div>
+    <div class="firefly"></div>
+    <div class="firefly"></div>
+    <div class="firefly"></div>
+
+    <svg class="butterfly one" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M50 50 C30 30,20 70,50 50 C80 70,70 30,50 50Z" fill="#a7f3d0"/>
+    </svg>
+    <svg class="butterfly two" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M50 50 C25 35,25 65,50 50 C75 65,75 35,50 50Z" fill="#fef9c3"/>
+    </svg>
+
+    <header>
+      <h1>Fantasy Forest Adventure</h1>
+      <p class="lead">Wander through glowing groves, follow fluttering lights, and discover the wonder that lives in the heart of the forest.</p>
+      <a href="#" class="btn">Join the Journey</a>
+    </header>
+
+    <footer>Designed with glowing mushrooms, gentle fireflies, and playful butterflies for a magical kid-friendly feel.</footer>
+  </div>
+</body>
+</html>
